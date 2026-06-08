@@ -1,0 +1,164 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8<meta name="viewport" content="width=device-width, initial-scale=1.0">
+   换证计算器<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        .header-bar {
+            background-color: #0056b3;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #0056b3;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .result-item {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        .red-text {
+            color: #d93025;
+            font-weight: bold;
+        }
+        .footer-note {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+    </head>
+<body>
+    <div class="header-bar">
+        【衡泰特种作业】换证计算器
+    </div>
+    <div class="container">
+<div class="title">特种作业人员证书<div class="form-item">
+<label>身份证号码</label>
+           <input type="text" id="idcard" placeholder="请输入18位身份证号">
+        <div class="form-item">
+<label>初领</label>
+<input type="date" id="firstGet"></div>
+
+<div class="form<label>有效期开始时间 *<input type="date" id="validStart">
+        <button class="btn" onclick="calc()">计算换证时间<div class="result-box" id</div>
+
+<div class="footer-note">
+            【衡泰特种作业】提供 | 本工具仅为自测参考，以官方系统</div</div><script>
+        function getBirthdayFromIdCard(idcard) {
+            if (idcard.length !== 18) return null;
+            const birthStr = idcard.substring(6, 14);
+            const year = birthStr.substring(0, 4);
+            const month = birthStr.substring(4, 6);
+            const day = birthStr.substring(6, 8);
+            return `${year}-${month}-${day}`;
+        }
+
+        function getRetirementDate(birthday, gender = "male") {
+            if (!birthday) return null;
+            const birth = new Date(birthday);
+            let retireYear = birth.getFullYear();
+            let retireMonth = birth.getMonth();
+            let retireDay = birth.getDate();
+
+            if (gender === "male") {
+                retireYear += 60;
+            } else {
+                retireYear += 50;
+            }
+
+            return `${retireYear}年${String(retireMonth + 1).padStart(2, '0')}月${String(retireDay).padStart(2, '0')}日`;
+        }
+
+        function calc() {
+            const idcard = document.getElementById("idcard").value.trim();
+            const firstGet = document.getElementById("firstGet").value;
+            const validStart = document.getElementById("validStart").value;
+
+            if (!idcard || idcard.length !== 18) {
+                alert("请输入18位身份证号");
+                return;
+            }
+            if (!firstGet || !validStart) {
+                alert("请选择初领时间和有效期开始时间");
+                return;
+            }
+
+            const validEnd = new Date(validStart);
+            validEnd.setFullYear(validEnd.getFullYear() + 6);
+            validEnd.setDate(validEnd.getDate() - 1);
+            const validEndStr = `${validEnd.getFullYear()}年${String(validEnd.getMonth() + 1).padStart(2, '0')}月${String(validEnd.getDate()).padStart(2, '0')}日`;
+
+            const birthday = getBirthdayFromIdCard(idcard);
+            const retirementDate = getRetirementDate(birthday);
+
+            const html = `
+               <div class="result-title</div><div class="result-item">有效期结束时间<span class="red-text">${validEndStr</div>
+<div class="result-item">法定退休时间：<span class="red-text">${retirementDate}</div>
+               <div class="result-item">
+                    您需要<span class="red-text">${validEnd<span class="red-text">6</span>完成换证相应的特种作业安全技术理论培训和理论考试及换证工作。
+               </div>
+            `;
+            document.getElementById("result").innerHTML = html;
+        }
+    </body></html>
